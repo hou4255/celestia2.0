@@ -1,0 +1,313 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Celestia - enter your name and birth date to read today's sky, your Chinese zodiac, five-element balance and feng shui.">
+  <title>Celestia | Your sky, today</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23060814'/%3E%3Cpath d='M16 5l2.3 6.7L25 14l-6.7 2.3L16 23l-2.3-6.7L7 14l6.7-2.3z' fill='%23f3d08a'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#060814">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Celestia">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26">
+            <path d="M16 3l2.6 7.1L26 12.7l-7.4 2.6L16 22.4l-2.6-7.1L6 12.7l7.4-2.6z" fill="#f3d08a"/>
+            <circle cx="16" cy="12.7" r="1.9" fill="#fff"/>
+          </svg>
+        </span>
+        <span class="brand-text">Celestia<em>your sky, today</em></span>
+      </a>
+
+      <p class="clock" id="liveClock" aria-live="polite">--</p>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="primary-nav" id="nav" aria-label="Sections">
+        <ul>
+          <li><a href="#details">Details</a></li>
+          <li><a href="#reading">Reading</a></li>
+          <li><a href="#fengshui">Feng Shui</a></li>
+          <li><a href="#journal">Journal</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" id="top">
+      <canvas id="stars" aria-hidden="true"></canvas>
+      <div class="wrap hero-inner">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span id="heroDate">Today</span></p>
+        <h1>Read your day<br><span class="gradient-text">from the sky and the elements.</span></h1>
+        <p class="lede">
+          Enter your name and birth date once. Celestia works out your Chinese zodiac animal, your
+          five-element type and your western sign, then reads them against today's sky, the moon
+          phase and the day's own element.
+        </p>
+        <a href="#details" class="btn btn-primary">Enter your details <span aria-hidden="true">&darr;</span></a>
+        <dl class="hero-facts">
+          <div><dt>Moon</dt><dd id="heroMoon">-</dd></div>
+          <div><dt>Day pillar</dt><dd id="heroPillar">-</dd></div>
+          <div><dt>Season</dt><dd id="heroSeason">-</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="details">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">01 &nbsp;Your details</p>
+          <h2>Who is reading today?</h2>
+          <p class="section-desc">
+            Your name, year, month and day are used to calculate your zodiac animal, your year pillar
+            and your five-element type. Everything runs in this browser and is stored on this device only.
+          </p>
+        </div>
+
+        <form class="details-form" id="detailsForm" novalidate>
+          <label class="field">
+            <span>Name <em>*</em></span>
+            <input type="text" id="nameInput" placeholder="e.g. Li Dahao" autocomplete="name" maxlength="30">
+            <p class="field-error" id="err-name" role="alert"></p>
+          </label>
+
+          <label class="field">
+            <span>Birth year <em>*</em></span>
+            <input type="number" id="yearInput" placeholder="2006" min="1920" max="2025" step="1" inputmode="numeric">
+            <p class="field-error" id="err-year" role="alert"></p>
+          </label>
+
+          <label class="field">
+            <span>Birth month <em>*</em></span>
+            <select id="monthInput">
+              <option value="">Month</option>
+              <option value="1">January</option><option value="2">February</option>
+              <option value="3">March</option><option value="4">April</option>
+              <option value="5">May</option><option value="6">June</option>
+              <option value="7">July</option><option value="8">August</option>
+              <option value="9">September</option><option value="10">October</option>
+              <option value="11">November</option><option value="12">December</option>
+            </select>
+            <p class="field-error" id="err-month" role="alert"></p>
+          </label>
+
+          <label class="field">
+            <span>Birth day <em>*</em></span>
+            <input type="number" id="dayInput" placeholder="14" min="1" max="31" step="1" inputmode="numeric">
+            <p class="field-error" id="err-day" role="alert"></p>
+          </label>
+
+          <div class="details-actions">
+            <button type="submit" class="btn btn-primary" id="readBtn">Read today</button>
+            <button type="button" class="btn btn-ghost" id="clearBtn">Clear</button>
+            <span class="hint" id="detailsHint"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="reading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">02 &nbsp;Today's reading</p>
+          <h2 id="readTitle">Enter your details to begin</h2>
+          <p class="section-desc" id="readSub">The reading is built from your own birth data and today's position of the Moon.</p>
+        </div>
+
+        <div class="profile-row" id="profileRow" hidden>
+          <span class="chip" id="chipName">-</span>
+          <span class="chip" id="chipAnimal">-</span>
+          <span class="chip" id="chipSign">-</span>
+          <span class="chip" id="chipElement">-</span>
+        </div>
+
+        <div class="reading" id="readingCard" hidden>
+          <div class="reading-head">
+            <div class="sign-badge">
+              <span class="glyph" id="rGlyph">&#9800;</span>
+              <div>
+                <h3 id="rGreeting">Hello</h3>
+                <p id="rMeta">-</p>
+              </div>
+            </div>
+            <div class="toggle" role="group" aria-label="Time of day">
+              <button type="button" class="is-active" data-phase="morning">Morning</button>
+              <button type="button" data-phase="evening">Evening</button>
+            </div>
+          </div>
+
+          <p class="mood" id="rMood">&mdash;</p>
+
+          <div class="energy-grid" id="rEnergy"></div>
+
+          <ul class="suggestions" id="rSuggestions"></ul>
+
+          <p class="reading-foot" id="rFoot"></p>
+        </div>
+
+        <div class="empty-card" id="readingEmpty">
+          No profile yet. Fill in the four fields above and press <strong>Read today</strong>.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fengshui">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">03 &nbsp;Feng Shui &middot; &#39118;&#27700;</p>
+          <h2>Today's directions and timing</h2>
+          <p class="section-desc">
+            The day pillar is calculated from the date using the sixty-day cycle; the element of the
+            day is compared with yours to decide what to do and what to avoid.
+          </p>
+        </div>
+
+        <div class="fs-grid">
+          <article class="fs-card">
+            <p class="fs-label">Day pillar &middot; &#26085;&#26609;</p>
+            <p class="fs-big" id="fsPillar">&mdash;</p>
+            <p class="fs-note" id="fsPillarNote">The day's own stem and branch.</p>
+          </article>
+
+          <article class="fs-card">
+            <p class="fs-label">Your element vs today</p>
+            <p class="fs-big" id="fsRelation">&mdash;</p>
+            <p class="fs-note" id="fsRelationNote">Fill in your details to compare.</p>
+          </article>
+
+          <article class="fs-card">
+            <p class="fs-label">Lucky direction</p>
+            <p class="fs-big" id="fsDirection">&mdash;</p>
+            <p class="fs-note" id="fsDirectionNote">From the element of the day.</p>
+          </article>
+
+          <article class="fs-card">
+            <p class="fs-label">Lucky colour &amp; numbers</p>
+            <p class="fs-big" id="fsColour">&mdash;</p>
+            <p class="fs-note" id="fsNumbers">&mdash;</p>
+          </article>
+        </div>
+
+        <div class="fs-do">
+          <div class="fs-do-col">
+            <h3><span class="do">&#23452;</span> Good today</h3>
+            <ul id="fsGood"><li class="muted">Fill in your details.</li></ul>
+          </div>
+          <div class="fs-do-col">
+            <h3><span class="avoid">&#24524;</span> Avoid today</h3>
+            <ul id="fsAvoid"><li class="muted">Fill in your details.</li></ul>
+          </div>
+          <div class="fs-do-col">
+            <h3><span class="calm">&#20914;</span> Clash &amp; Tai Sui</h3>
+            <ul id="fsClash"><li class="muted">&mdash;</li></ul>
+          </div>
+        </div>
+
+        <div class="outlook">
+          <h3>Next seven days</h3>
+          <p class="hint">Each row is calculated for tomorrow onwards: the day's element against yours.</p>
+          <div class="table-wrap">
+            <table class="outlook-table">
+              <caption>Seven-day outlook</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Day pillar</th>
+                  <th scope="col">Element</th>
+                  <th scope="col">Against you</th>
+                  <th scope="col">Trend</th>
+                </tr>
+              </thead>
+              <tbody id="outlookBody">
+                <tr><td colspan="5" class="muted">Fill in your details to see the week.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sky">
+      <div class="wrap sky-grid">
+        <div>
+          <p class="eyebrow">04 &nbsp;Sky tonight</p>
+          <h2>Where the Moon is</h2>
+          <p class="section-desc">Calculated in your browser from the date on your device. The phase is real.</p>
+          <ul class="sky-facts">
+            <li><span>Moon age</span><strong id="fAge">&mdash;</strong></li>
+            <li><span>Illuminated</span><strong id="fIllum">&mdash;</strong></li>
+            <li><span>Next full moon</span><strong id="fFull">&mdash;</strong></li>
+            <li><span>Season</span><strong id="fSeason">&mdash;</strong></li>
+          </ul>
+          <p class="hint" id="fSeasonNote"></p>
+        </div>
+        <figure class="moon-figure">
+          <canvas id="moon" width="260" height="260" role="img" aria-label="Today's moon phase"></canvas>
+          <figcaption id="moonCaption">Moon phase</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="journal">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">05 &nbsp;Reflection journal</p>
+          <h2>Did it match your day?</h2>
+          <p class="section-desc">One line, kept on this device only. Nothing is uploaded.</p>
+        </div>
+
+        <div class="journal-grid">
+          <form class="journal-form" id="journalForm">
+            <label class="field">
+              <span>Today's note</span>
+              <textarea id="noteInput" rows="4" maxlength="200" placeholder="e.g. The slow morning advice was right, I needed it."></textarea>
+            </label>
+            <div class="journal-actions">
+              <button type="submit" class="btn btn-primary">Save note</button>
+              <span class="hint" id="saveHint"></span>
+            </div>
+          </form>
+
+          <div class="journal-list-wrap">
+            <h3>Past notes <span id="entryCount">0</span></h3>
+            <ul class="journal-list" id="journalList">
+              <li class="journal-empty" id="journalEmpty">Nothing saved yet.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p><strong>Celestia</strong> &middot; readings for entertainment and reflection only</p>
+      <p class="footer-note">Not medical, legal, financial or psychological advice. Your judgement comes first.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js" defer></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
